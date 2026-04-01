@@ -1,0 +1,156 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #071021, #000814 70%);
+  color: white;
+}
+
+.container {
+  padding: 60px;
+  max-width: 1500px;
+  margin: auto;
+}
+
+.mainTitle {
+  text-align: center;
+  margin-bottom: 60px;
+  letter-spacing: 5px;
+  font-size: 36px;
+  text-shadow: 0 0 30px #00d4ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.glass {
+  background: rgba(15, 35, 65, 0.6);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 40px;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  transition: 0.4s;
+}
+
+.glass:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.25);
+}
+
+/* GAS */
+
+.gaugeWrapper {
+  position: relative;
+  width: 320px;
+  margin: auto;
+}
+
+.gaugeCenter {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.gasNumber {
+  font-size: 60px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.pulse {
+  transform: scale(1.2);
+}
+
+.ppmText {
+  opacity: 0.7;
+}
+
+.gasStatus {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+/* DHT */
+
+.dhtRow {
+  display: flex;
+  justify-content: space-around;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.blueGlow {
+  color: #4dd2ff;
+  text-shadow: 0 0 20px #00d4ff;
+}
+
+.greenGlow {
+  color: #00ff88;
+  text-shadow: 0 0 20px #00ff88;
+}
+
+.miniChart {
+  height: 200px;
+}
+
+/* THERMAL */
+
+.thermalFrame img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255, 120, 0, 0.3);
+}
+
+/* SMOKE */
+
+.smokeContainer {
+  text-align: center;
+}
+
+.fireIcon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.fireIcon.alert {
+  animation: firePulse 1s infinite;
+}
+
+@keyframes firePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.statusRed {
+  color: #ff3b3b;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.statusGreen {
+  color: #00ff88;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.dangerFlash {
+  animation: cardFlash 1s infinite;
+}
+
+@keyframes cardFlash {
+  0% { box-shadow: 0 0 20px rgba(255,0,0,0.3); }
+  50% { box-shadow: 0 0 60px rgba(255,0,0,0.8); }
+  100% { box-shadow: 0 0 20px rgba(255,0,0,0.3); }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
